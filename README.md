@@ -73,6 +73,42 @@ The server logs requests in Apache Common Log Format:
 127.0.0.1 - - [10/Nov/2025:14:32:20 +0100] "GET /index.html HTTP/1.1" 200 1234
 ```
 
+# 🚀 Performance & Benchmarking
+
+This section summarizes the results of a `wrk` benchmark used to evaluate the server's concurrency handling and throughput.
+
+## Test environment
+
+* **Tool:** `wrk`
+* **Concurrency:** 3,000 simultaneous connections
+* **Threads:** 12
+* **Duration:** 30 seconds
+
+> Example command used:
+
+```
+w rk -t12 -c3000 -d30s http://your-server.example/
+```
+
+*(Replace `http://your-server.example/` with the endpoint you tested.)*
+
+## Benchmark results
+
+| Metric         | Result                 |
+| -------------- | ---------------------- |
+| Throughput     | 20,101.81 Requests/sec |
+| Transfer Rate  | 243.45 MB/sec          |
+| Avg Latency    | 34.84 ms               |
+| Total Requests | 603,950                |
+
+## Notes & reproducibility
+
+* Run the same `wrk` command above to reproduce tests.
+* Ensure the test environment (network, server CPU, background load) is stable for consistent results.
+* For higher-confidence results, run multiple iterations and report averages and standard deviations.
+
+---
+
 ## Project Structure
 
 ```
