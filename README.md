@@ -62,8 +62,8 @@ gcc -pthread src/main.c src/netlib.c -I src -o server
 ```bash
 ./server -f mypage.html
 ```
-- Must access: `http://localhost:4221/mypage.html` ✅
-- Will 404: `http://localhost:4221/` ❌
+- Must access: `http://localhost:4221/mypage.html`
+- Will 404: `http://localhost:4221/`
 
 ## Log Format
 
@@ -73,7 +73,7 @@ The server logs requests in Apache Common Log Format:
 127.0.0.1 - - [10/Nov/2025:14:32:20 +0100] "GET /index.html HTTP/1.1" 200 1234
 ```
 
-# 🚀 Performance & Benchmarking
+## Performance & Benchmarking
 
 This section summarizes the results of a `wrk` benchmark used to evaluate the server's concurrency handling and throughput.
 
