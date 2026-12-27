@@ -144,6 +144,12 @@ int main(int ac, char **av) {
     log_message(LOG_INFO, "Server listening on port %d", port);
     
     /**
+     * Every client counts as an open file, and the system allows only so many.
+     * With 9 out of 10 in use, the server is nearly full
+     */
+    long nearly_full = sysconf(_SC_OPEN_MAX) / 10 * 9;
+
+    /**
      * Accept incoming connections (blocks until client connects)
      * Returns new socket descriptor for this specific client
      */
@@ -152,9 +158,10 @@ int main(int ac, char **av) {
                           (socklen_t *)&client_addr_len);
 
         if (client_fd == -1) {
+            // No reason to end the server: wait a moment and go on
             printf("Accept failed: %s\n", strerror(errno));
-            close(server_fd);
-            return 1;
+            usleep(100000);
+            continue;
         }
 
         pthread_t t;
@@ -178,6 +185,15 @@ int main(int ac, char **av) {
         /* Log client connection info */
         printf("Client IP: %s\n", inet_ntoa(client_addr.sin_addr));
         printf("Client Port: %d\n", ntohs(client_addr.sin_port));
+
+        /**
+         * New files get the lowest free number, so a high client_fd means that
+         * the server is nearly full. Then let clients in slowly, so that there
+         * are always some files left for reading the pages
+         */
+        if (client_fd > nearly_full) {
+            usleep(100000);
+        }
     }
 
     close(server_fd);
