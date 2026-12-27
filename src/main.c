@@ -8,6 +8,7 @@
  */
 
 #include <sched.h>
+#include <signal.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,6 +29,10 @@ static char *g_log_file = NULL;
 
 
 int main(int ac, char **av) {
+    // If a client is already gone, let send() return an error
+    // instead of ending the whole server with SIGPIPE
+    signal(SIGPIPE, SIG_IGN);
+
     // Disable output buffering for immediate console output
     setbuf(stdout, NULL);
     setbuf(stderr, NULL);
