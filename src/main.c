@@ -123,9 +123,10 @@ int main(int ac, char **av) {
     set_server_adds(server_fd, port);
 
     /**
-     * Start listening with backlog of 7 connections
+     * Start listening with the longest backlog the system allows,
+     * so that many clients can connect at the same time
      */
-    int connection_backlog = 7;
+    int connection_backlog = SOMAXCONN;
     if (listen(server_fd, connection_backlog) != 0) {
         printf("Listen failed: %s \n", strerror(errno));
         close(server_fd);

@@ -83,6 +83,8 @@ This section summarizes the results of a `wrk` benchmark used to evaluate the se
 * **Concurrency:** 3,000 simultaneous connections
 * **Threads:** 12
 * **Duration:** 30 seconds
+* **Page:** `index.html` of 12,576 bytes
+* **Machine:** 16-thread PC with Ubuntu in WSL2, `wrk` and the server on the same PC
 
 > Example command used:
 
@@ -94,12 +96,12 @@ w rk -t12 -c3000 -d30s http://your-server.example/
 
 ## Benchmark results
 
-| Metric         | Result                 |
-| -------------- | ---------------------- |
-| Throughput     | 20,101.81 Requests/sec |
-| Transfer Rate  | 243.45 MB/sec          |
-| Avg Latency    | 34.84 ms               |
-| Total Requests | 603,950                |
+| Metric         | Result                  |
+| -------------- | ----------------------- |
+| Throughput     | 103,874.32 Requests/sec |
+| Transfer Rate  | 1.23 GB/sec             |
+| Avg Latency    | 40.48 ms                |
+| Total Requests | 3,123,631               |
 
 ## Notes & reproducibility
 
@@ -130,6 +132,7 @@ w rk -t12 -c3000 -d30s http://your-server.example/
 
 - **Protocol**: HTTP/1.1
 - **Concurrency**: One thread per connection (pthread)
+- **Keep-alive**: Up to 100 requests per connection, closed after 5 seconds without a new one
 - **Socket**: TCP (AF_INET, SOCK_STREAM)
 - **Buffer Size**: 4KB request buffer
 - **Response**: Supports Content-Type and Content-Length headers
@@ -157,7 +160,6 @@ http://localhost:4221/
 - Only GET method supported
 - No HTTPS/TLS support
 - No compression (gzip)
-- No keep-alive connections
 - No caching headers
 
 ## License
